@@ -1,56 +1,167 @@
-# React + Vite
+# Recipe App – Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive recipe-sharing application built with React, Vite, and Tailwind CSS. Users can explore recipes, search by title, view ingredients and cooking instructions, create accounts, publish recipes, and rate recipes shared by others.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-
-
-###############################################################################################################################################
-===============================================================================================================================================
-###############################################################################################################################################
-
-
-# Recipe App
-
-A full-stack recipe application built with **React**, **Node.js**, and **MongoDB**. Users can view, add, edit, delete, and rate recipes. Public users can browse recipes, while authenticated users can manage their own recipes.
-
----
+This frontend communicates with a Node.js and Express backend using Axios and REST APIs.
 
 ## Features
 
-- User authentication (register, login, logout)  
-- CRUD operations on recipes  
-- Search recipes by title  
-- Upload recipe images  
-- Recipe ratings and reviews (authenticated users only)  
-- Responsive design with Tailwind CSS  
-- Public browsing of recipes  
-
----
+- **User Authentication:** Register and log in using the backend authentication API.
+- **Recipe Browsing:** Explore recipes in a responsive card-based layout.
+- **Recipe Search:** Search recipes by title.
+- **Recipe Details:** View recipe images, ingredients, directions, author information, and ratings.
+- **Recipe Creation:** Add recipes with ingredients, directions, tags, preparation time, cooking time, and difficulty.
+- **Recipe Editing:** Edit your own recipes and optionally replace their images.
+- **Recipe Deletion:** Delete recipes you have created.
+- **Image Uploads:** Upload recipe images through the backend's Cloudinary integration.
+- **Interactive Ratings:** Submit and update star ratings from 1 to 5.
+- **Recipe Information:** Display average ratings, rating counts, preparation time, cooking time, and difficulty.
+- **Share Recipes:** Copy recipe links.
+- **Print Support:** Print recipe details.
+- **Protected Routes:** Require authentication before accessing recipe creation and editing pages.
+- **Responsive UI:** Built with Tailwind CSS for different screen sizes.
 
 ## Tech Stack
 
-**Frontend:** React.js, React Router, Axios, Tailwind CSS  
-**Backend:** Node.js, Express.js, MongoDB, JWT, Multer/Cloudinary  
+**Frontend**
+- React 19
+- Vite 7
+- Tailwind CSS 4
+- React Router DOM 7
+- Axios
+- React Icons
 
----
+**Backend Integration**
+- Node.js
+- Express.js
+- MongoDB
+- JWT Authentication
+- Cloudinary
+
+## Project Structure
+
+```text
+recipe_app_frontend/
+├── public/
+├── src/
+│   ├── api/
+│   ├── assets/
+│   ├── components/
+│   ├── contexts/
+│   ├── pages/
+│   │   ├── AddRecipe.jsx
+│   │   ├── Home.jsx
+│   │   ├── Login.jsx
+│   │   ├── Register.jsx
+│   │   └── RecipeDetail.jsx
+│   ├── App.css
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── .gitignore
+├── eslint.config.js
+├── index.html
+├── package.json
+├── postcss.config.cjs
+├── vite.config.js
+└── README.md
+```
 
 ## Getting Started
 
-### Backend
+### 1. Clone the repository
 
-1. Install dependencies:  
 ```bash
-cd recipe_app_backend
+git clone https://github.com/kishan1801/recipe_app_frontend.git
+cd recipe_app_frontend
+```
+
+### 2. Install dependencies
+
+```bash
 npm install
+```
+
+### 3. Configure the backend connection
+
+The frontend uses an Axios instance to communicate with the backend.
+
+Configure the backend API base URL in:
+
+```text
+src/api/axiosInstance.js
+```
+
+Make sure the backend server is running and accessible before using the application.
+
+Backend repository:
+
+[Recipe App Backend](https://github.com/kishan1801/1-recipe-app-backend)
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Vite will display the local development URL in the terminal.
+
+### 5. Build for production
+
+```bash
+npm run build
+```
+
+### 6. Preview the production build
+
+```bash
+npm run preview
+```
+
+## Application Routes
+
+| Route | Description | Access |
+|---|---|---|
+| `/` | Browse all recipes | Public |
+| `/recipe/:id` | View recipe details | Public |
+| `/login` | User login | Public |
+| `/register` | Create an account | Public |
+| `/add` | Add a new recipe | Authenticated |
+| `/edit-recipe/:id` | Edit an existing recipe | Authenticated |
+
+## Authentication and Authorization
+
+- Users can register and log in through the backend API.
+- JWT tokens are used for authenticated requests.
+- Protected frontend routes redirect unauthenticated users to the login page.
+- Recipe ownership is checked by the backend before allowing updates or deletions.
+
+## Recipe Management
+
+Users can create and manage recipes with:
+
+- Recipe title
+- Ingredients
+- Cooking directions
+- Recipe image
+- Tags
+- Preparation time
+- Cooking time
+- Difficulty level (Easy, Medium, Hard)
+
+Recipe details include author information, ingredients, cooking instructions, and rating information.
+
+## Recipe Rating System
+
+- Authenticated users can rate recipes from 1 to 5 stars.
+- Users can update their existing ratings.
+- Recipe authors cannot rate their own recipes.
+- Average ratings and rating counts are retrieved from the backend.
+
+## Author
+
+**Kishan Kumar**
+
+- GitHub: [kishan1801](https://github.com/kishan1801)
+- Portfolio: [kishan-portfolio-4so.pages.dev](https://kishan-portfolio-4so.pages.dev/)
+- LinkedIn: [Kishan Kumar](https://www.linkedin.com/in/kishan-kumar-23a2012a4)
